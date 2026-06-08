@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LastMile — Live Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/dashboard/style.css" />
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo"><span class="logo-mark"></span> LastMile</div>
+        <div class="nav-right">
+            <a href="/" class="nav-link hide-mobile">← Overview</a>
+            <span class="connection-status" id="sse-status" style="border:none; padding:0; margin:0;">
+                <span class="dot dot-offline"></span> Connecting...
+            </span>
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+        </div>
+    </nav>
+
+    <div id="main">
+        <div id="sidebar">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-orders">0</div>
+                    <div class="stat-label">Active Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-agents">0</div>
+                    <div class="stat-label">Online Agents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-assignments">0</div>
+                    <div class="stat-label">Assignments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-gates">0</div>
+                    <div class="stat-label">Verified Gates</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Order Priority</h3>
+                <div class="priority-bar">
+                    <div class="priority-item">
+                        <span class="priority-dot high"></span>
+                        <span class="priority-label">High</span>
+                        <span class="priority-count" id="stat-high">0</span>
+                    </div>
+                    <div class="priority-item">
+                        <span class="priority-dot normal"></span>
+                        <span class="priority-label">Normal</span>
+                        <span class="priority-count" id="stat-normal">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section insights-section">
+                <h3>Impact Metrics</h3>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">🎯</span>
+                        <span class="insight-title">ETA Accuracy</span>
+                    </div>
+                    <div class="insight-big" id="ins-mae">— min</div>
+                    <div class="insight-sub">avg error · <span id="ins-within5">—</span>% within 5 min</div>
+                    <div class="insight-note" id="ins-eta-sample">based on 0 deliveries</div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">🚪</span>
+                        <span class="insight-title">LastGate Verification</span>
+                    </div>
+                    <div class="gate-tiers">
+                        <div class="tier"><span class="tier-dot verified"></span> Verified <b id="ins-verified">0</b></div>
+                        <div class="tier"><span class="tier-dot building"></span> Building <b id="ins-building">0</b></div>
+                        <div class="tier"><span class="tier-dot unreliable"></span> Unreliable <b id="ins-unreliable">0</b></div>
+                    </div>
+                    <div class="insight-note"><b id="ins-saved">0</b> min saved across network</div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">📍</span>
+                        <span class="insight-title">Routing Efficiency</span>
+                    </div>
+                    <div class="insight-big" id="ins-avg-dist">— km</div>
+                    <div class="insight-sub">avg per delivery · <span id="ins-total-dist">—</span> km total</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Live Feed</h3>
+                <div id="event-log"></div>
+            </div>
+
+            <div class="section">
+                <h3>Legend</h3>
+                <div class="legend-item"><span class="dot dot-agent"></span> Agent (online)</div>
+                <div class="legend-item"><span class="dot dot-agent-busy"></span> Agent (busy)</div>
+                <div class="legend-item"><span class="dot dot-order"></span> Order pickup</div>
+                <div class="legend-item"><span class="dot dot-delivery"></span> Delivery point</div>
+                <div class="legend-item"><span class="dot dot-gate"></span> Verified gate</div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/dashboard/map.js"></script>
+</body>
+</html>

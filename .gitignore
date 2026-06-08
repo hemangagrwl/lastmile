@@ -1,0 +1,33 @@
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+instance/
+
+# ML model artifact (regenerable via ml/train_eta.py)
+ml/eta_model.pkl
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Docker
+# (keep Dockerfile and compose tracked; ignore nothing here by default)
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

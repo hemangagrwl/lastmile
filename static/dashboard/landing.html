@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LastMile — Last-Mile Delivery Optimisation Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e14;
+  --bg-elev: #111722;
+  --bg-card: #131b28;
+  --border: #1e2a3a;
+  --text: #e6edf3;
+  --text-dim: #8b9bb0;
+  --text-faint: #5a6b80;
+  --accent: #2dd4bf;
+  --accent-dim: #14b8a6;
+  --accent-glow: rgba(45, 212, 191, 0.15);
+  --warn: #f5a623;
+  --danger: #f85149;
+  --grid-line: rgba(45, 212, 191, 0.04);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --border: #dde3ea;
+  --text: #0f1c2e;
+  --text-dim: #4a5b70;
+  --text-faint: #8696a8;
+  --accent: #0d9488;
+  --accent-dim: #0f766e;
+  --accent-glow: rgba(13, 148, 136, 0.1);
+  --warn: #b45309;
+  --danger: #dc2626;
+  --grid-line: rgba(13, 148, 136, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Background grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== NAVBAR ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-mark {
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent);
+}
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.theme-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #06231f;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+/* ===== HERO ===== */
+.hero { padding: 100px 0 80px; }
+.eyebrow {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
+}
+.hero h1 .accent { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: 19px;
+  color: var(--text-dim);
+  max-width: 560px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.2s forwards;
+}
+.hero-cta {
+  display: flex; gap: 16px; align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.3s forwards;
+}
+.link-ghost {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+.link-ghost:hover { border-color: var(--accent); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STORY ===== */
+.story {
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.section-label {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.story h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.story p { color: var(--text-dim); margin-bottom: 16px; font-size: 16px; }
+.story .highlight { color: var(--text); font-weight: 500; }
+
+.gate-diagram {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.gate-diagram svg { width: 100%; height: auto; display: block; }
+
+/* ===== VALUE PROPS ===== */
+.values { padding: 80px 0; }
+.values-head { text-align: center; margin-bottom: 56px; }
+.values-head h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all 0.3s;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.card-num {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.card p { color: var(--text-dim); font-size: 15px; }
+.card .metric {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== ARCHITECTURE ===== */
+.arch { padding: 80px 0; border-top: 1px solid var(--border); }
+.arch-head { margin-bottom: 48px; }
+.arch-head h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.layers { display: flex; flex-direction: column; gap: 12px; }
+.layer {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: all 0.2s;
+}
+.layer:hover { border-color: var(--accent); }
+.layer-name {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  min-width: 130px;
+  font-weight: 500;
+}
+.layer-desc { color: var(--text-dim); font-size: 15px; }
+
+.tech-row {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 56px 0 32px;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 0;
+}
+.footer-brand .logo { margin-bottom: 16px; }
+.footer-brand p { color: var(--text-dim); font-size: 14px; max-width: 280px; }
+.footer-col h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+.footer-bottom .mono { font-family: 'Spline Sans Mono', monospace; }
+
+@media (max-width: 768px) {
+  .story-grid { grid-template-columns: 1fr; gap: 32px; }
+  .cards { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .layer { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .layer-name { min-width: 0; }
+  .hero { padding: 60px 0 48px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-mark"></span> LastMile</div>
+    <div class="nav-links">
+      <a href="#problem">The Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#architecture">Architecture</a>
+      <a href="/dashboard" class="btn-primary">Live Dashboard →</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">Last-Mile Delivery Optimisation Engine</div>
+  <h1>Every order solved. Every rider sent to the <span class="accent">right gate.</span></h1>
+  <p class="hero-sub">A delivery routing engine that combines vehicle-routing optimisation, machine-learned ETAs, and a self-verifying gate-location system — built to cut the minutes riders lose at the wrong entrance.</p>
+  <div class="hero-cta">
+    <a href="/dashboard" class="btn-primary">Launch Live Dashboard →</a>
+    <a href="#problem" class="link-ghost">Read the story</a>
+  </div>
+</header>
+
+<section class="story wrap" id="problem">
+  <div class="story-grid">
+    <div>
+      <div class="section-label">The Problem</div>
+      <h2>The last 200 metres are where deliveries break.</h2>
+      <p>In gated communities and large complexes, mapping apps drop the pin at the <span class="highlight">resident entrance</span> — but deliveries have to use a <span class="highlight">service gate</span> that can be 200 metres away, around the block, sometimes closed after 8pm.</p>
+      <p>The rider arrives at a locked gate, calls the customer, circles the complex, and loses four to six minutes per order. Multiply that across a city and it's the single most expensive inefficiency in last-mile logistics.</p>
+      <p>LastMile treats the correct gate as data worth learning — and verifying.</p>
+    </div>
+    <div class="gate-diagram">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="60" width="280" height="160" rx="8" fill="none" stroke="var(--border)" stroke-width="2"/>
+        <text x="200" y="48" text-anchor="middle" fill="var(--text-faint)" font-family="Spline Sans Mono, monospace" font-size="11">GATED COMPLEX</text>
+        <!-- buildings -->
+        <rect x="150" y="110" width="100" height="70" rx="4" fill="var(--bg-elev)" stroke="var(--border)"/>
+        <text x="200" y="150" text-anchor="middle" fill="var(--text-faint)" font-size="11" font-family="Inter">customer</text>
+        <!-- wrong gate -->
+        <circle cx="200" cy="60" r="7" fill="var(--danger)"/>
+        <text x="200" y="32" text-anchor="middle" fill="var(--danger)" font-size="11" font-family="Spline Sans Mono, monospace">map pin</text>
+        <!-- right gate -->
+        <circle cx="60" cy="180" r="7" fill="var(--accent)"/>
+        <text x="44" y="205" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="Spline Sans Mono, monospace">gate</text>
+        <!-- wrong path -->
+        <path d="M 200 70 L 200 110" stroke="var(--danger)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+        <!-- right path -->
+        <path d="M 70 180 Q 110 180 150 165" stroke="var(--accent)" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="values wrap" id="solution">
+  <div class="values-head">
+    <div class="section-label" style="text-align:center">What it solves</div>
+    <h2>Three engines, one delivery.</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">01 / ROUTING</div>
+      <h3>VRP Solver</h3>
+      <p>Global-greedy assignment with 2-opt local search distributes orders across riders under capacity and priority constraints — minimising total distance, not just per-order distance.</p>
+      <div class="metric">~13% distance reduction per run</div>
+    </div>
+    <div class="card">
+      <div class="card-num">02 / VERIFICATION</div>
+      <h3>LastGate</h3>
+      <p>A confidence-scored registry of service gates. Riders report correct or wrong; trust accrues asymmetrically (+5 / −15) and gates cross a verification threshold only with consistent evidence.</p>
+      <div class="metric">Self-improving with every delivery</div>
+    </div>
+    <div class="card">
+      <div class="card-num">03 / PREDICTION</div>
+      <h3>ML ETA</h3>
+      <p>An XGBoost model trained on distance, time-of-day, load, agent speed and gate status — predicting delivery time far closer than a naive distance-over-speed estimate.</p>
+      <div class="metric">71% lower error vs. naive baseline</div>
+    </div>
+  </div>
+</section>
+
+<section class="arch wrap" id="architecture">
+  <div class="arch-head">
+    <div class="section-label">How it's built</div>
+    <h2>A layered, production-shaped system.</h2>
+  </div>
+  <div class="layers">
+    <div class="layer"><span class="layer-name">CLIENT</span><span class="layer-desc">Live Leaflet dashboard, REST clients, traffic simulation engine</span></div>
+    <div class="layer"><span class="layer-name">API</span><span class="layer-desc">Flask REST API at /api/v1 with key-based auth, method-scoped access control</span></div>
+    <div class="layer"><span class="layer-name">ENGINES</span><span class="layer-desc">VRP solver · LastGate confidence scoring · XGBoost ETA · event-driven re-assigner</span></div>
+    <div class="layer"><span class="layer-name">DATA</span><span class="layer-desc">SQLAlchemy ORM over SQLite/Postgres · model store · in-memory SSE event bus</span></div>
+    <div class="layer"><span class="layer-name">EXTERNAL</span><span class="layer-desc">Provider-agnostic routing — OSRM, Google Distance Matrix, Haversine fallback</span></div>
+  </div>
+  <div class="tech-row">
+    <span class="chip">Python</span>
+    <span class="chip">Flask</span>
+    <span class="chip">SQLAlchemy</span>
+    <span class="chip">XGBoost</span>
+    <span class="chip">Server-Sent Events</span>
+    <span class="chip">Leaflet</span>
+    <span class="chip">Docker</span>
+    <span class="chip">Gunicorn</span>
+    <span class="chip">pytest</span>
+    <span class="chip">OSRM</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-mark"></span> LastMile</div>
+        <p>A last-mile delivery optimisation engine. Built as an exploration of routing, ML, and crowd-verified geospatial data.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="#problem">The Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#architecture">Architecture</a>
+        <a href="/dashboard">Live Dashboard</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://github.com/hemangagrwl" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hemang-agarwal-024b912aa/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:hemang.agarwal2004@gmail.com">Email</a>
+      </div>
+    </div>
+    </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  // Default dark; no persistence (storage APIs not used)
+  let theme = 'dark';
+  btn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    btn.textContent = theme === 'dark' ? '◐' : '◑';
+  });
+</script>
+
+</body>
+</html>
