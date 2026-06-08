@@ -27,14 +27,15 @@ The rider arrives at a locked or wrong gate, calls the customer, circles the com
 ---
 
 ## Demo
+<img width="1896" height="907" alt="image" src="https://github.com/user-attachments/assets/63fd6ed2-1829-4880-804d-e40211968dea" />
 
 > _[Screenshot: landing page]_
+<img width="1919" height="926" alt="Screenshot 2026-06-08 143201" src="https://github.com/user-attachments/assets/e075630a-769f-48a6-a455-002407c10671" />
 
 > _[Screenshot: live dashboard — dark theme, agents mid-delivery]_
+<img width="1755" height="992" alt="image" src="https://github.com/user-attachments/assets/4bccb48c-6697-4ac9-8e82-b596a61eb7c9" />
 
 > _[Screenshot: Impact Metrics panel showing ETA accuracy, gate verification tiers, routing efficiency]_
-
-> _[Optional GIF: agent dropout → live reassignment]_
 
 ---
 
@@ -199,7 +200,4 @@ LastMile/
 ---
 
 ## Connect
-
-Built by Hemang Agarwal.
-
-[GitHub](https://github.com/hemangagrwl) · [LinkedIn](https://www.linkedin.com/in/hemang-agarwal-024b912aa/) · hemang.agarwal2004@gmail.com
+[GitHub](https://github.com/hemangagrwl) · [LinkedIn](https://www.linkedin.com/in/hemang-agarwal-024b912aa/)
